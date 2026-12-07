@@ -42,6 +42,7 @@ build/
 .idea/
 
 ### Test reports ###
+.allure/
 allure-results/
 allure-report/
 test-output/
