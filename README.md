@@ -2,53 +2,42 @@
 
 This project is my final assignment for the EPAM Automated Testing course.
 
-The goal is to automate the checkout process on [SauceDemo](https://www.saucedemo.com/) using Selenium WebDriver and run the tests on Chrome and Firefox in parallel.
+## Task description
 
-## Assignment
+### End-to-end flow
 
-### UC-1: Checkout with a single product
+Focus: User completes full flow from login to checkout
 
-1. Open the SauceDemo website.
-2. Log in as `standard_user`.
-3. Add a product to the cart using its name as a parameter (for example, "Sauce Labs Backpack").
-4. Open the cart and verify that the selected product is present.
-5. Click on Checkout.
-6. Enter the first name, last name and postal code.
-7. Finish the checkout.
-8. Verify the confirmation message "Thank you for your order!".
+Launch URL: https://www.saucedemo.com/
 
-### UC-2: Checkout with multiple products
+### UC-1 Checkout Flow (one item)
 
-1. Open the SauceDemo website.
-2. Log in as `standard_user`.
-3. Add two different products to the cart using their names as parameters.
-4. Open the cart and verify that both products are present.
-5. Click on Checkout.
-6. Enter the first name, last name and postal code.
-7. Verify that the subtotal matches the sum of the individual product prices.
-8. Verify that the final total matches the subtotal plus tax.
-9. Finish the checkout.
-10. Verify the confirmation message "Thank you for your order!".
+1. Login with standard_user.
+2. Add a specific product to the cart (parametrize product name, e.g., "Sauce Labs Backpack").
+3. Go to Cart and validate the item is present.
+4. Proceed to Checkout.
+5. Fill in Information form (First Name, Last Name, Zip).
+6. Complete checkout and validate success message: "Thank you for your order!”
 
-### Technical requirements
+### UC-2 Checkout Flow (several items)
 
-- Use Selenium WebDriver.
-- Support multiple browsers with parallel execution.
-- Use CSS selectors and XPath locators.
-- Follow the Page Object Model design pattern.
-- Use a testing framework.
-- Implement BDD scenarios using Given, When and Then.
-- Use assertions to validate the expected results.
-- Generate an HTML test execution report.
-- Provide a clear project structure and documentation.
+1. Login with standard_user.
+2. Add a specific product to the cart (parametrize product name, e.g., "Sauce Labs Backpack").
+3. Add another product to the cart.
+4. Go to Cart and validate both items are present.
+5. Proceed to Checkout.
+6. Fill in Information form (First Name, Last Name, Zip).
+7. Validate final price equals the sum of both product prices.
+8. Complete checkout and validate success message: "Thank you for your order!”
 
-### Additional features
+### Technical Requirements
 
-- Simple Factory design pattern.
-- Logging with Log4j2.
-- Thread-safe WebDriver management.
-- JavaDoc documentation.
-- Three additional smoke tests.
+- Tool: Selenium WebDriver
+- Browsers: Chrome, Firefox (Run in Parallel)
+- Pattern: Page Object Model (POM)
+- Locators: CSS Selectors, Xpath
+- Reporting: Allure (or similar HTML report)
+- Documentation: README.md with execution and report instructions
 
 ## Technologies
 
@@ -73,7 +62,11 @@ I used Page Object Model with PageFactory to separate page interactions from tes
 
 I also used the Simple Factory pattern to create the WebDriver and ThreadLocal to manage different browser instances during parallel execution.
 
+The checkout price validation checks that the subtotal matches the sum of the individual product prices and that the final total matches the subtotal plus tax.
+
 In addition to the two required checkout scenarios, I added three smoke tests to verify the website title, login and adding a product to the cart.
+
+The Java classes and methods are documented using JavaDoc.
 
 ## Requirements
 
@@ -99,7 +92,7 @@ mvn clean test
 
 Both browsers run in parallel using the `testng.xml` configuration.
 
-There are five scenarios executed on each browser, resulting in ten test executions.
+Five scenarios are executed on each browser, resulting in ten test executions.
 
 You can also run `testng.xml` from IntelliJ IDEA.
 
@@ -122,8 +115,6 @@ Logs are displayed in the console and saved in:
 `target/logs/automation.log`
 
 ## Documentation and References
-
-The Java classes and methods are documented using JavaDoc.
 
 - Selenium: https://www.selenium.dev/documentation/
 - TestNG: https://testng.org/
