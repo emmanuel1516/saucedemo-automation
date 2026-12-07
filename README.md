@@ -2,32 +2,53 @@
 
 This project is my final assignment for the EPAM Automated Testing course.
 
-The goal is to automate the checkout process on https://www.saucedemo.com/ using Selenium WebDriver and run the tests on Chrome and Firefox in parallel.
+The goal is to automate the checkout process on [SauceDemo](https://www.saucedemo.com/) using Selenium WebDriver and run the tests on Chrome and Firefox in parallel.
 
 ## Assignment
 
 ### UC-1: Checkout with a single product
 
 1. Open the SauceDemo website.
-2. Log in as standard_user.
-3. Add a product to the cart using its name as a parameter.
-4. Open the cart and verify that the product is present.
+2. Log in as `standard_user`.
+3. Add a product to the cart using its name as a parameter (for example, "Sauce Labs Backpack").
+4. Open the cart and verify that the selected product is present.
 5. Click on Checkout.
 6. Enter the first name, last name and postal code.
 7. Finish the checkout.
-8. Verify the message "Thank you for your order!".
+8. Verify the confirmation message "Thank you for your order!".
 
 ### UC-2: Checkout with multiple products
 
 1. Open the SauceDemo website.
-2. Log in as standard_user.
-3. Add two different products to the cart.
+2. Log in as `standard_user`.
+3. Add two different products to the cart using their names as parameters.
 4. Open the cart and verify that both products are present.
 5. Click on Checkout.
 6. Enter the first name, last name and postal code.
-7. Verify the subtotal and total price.
-8. Finish the checkout.
-9. Verify the message "Thank you for your order!".
+7. Verify that the subtotal matches the sum of the individual product prices.
+8. Verify that the final total matches the subtotal plus tax.
+9. Finish the checkout.
+10. Verify the confirmation message "Thank you for your order!".
+
+### Technical requirements
+
+- Use Selenium WebDriver.
+- Support multiple browsers with parallel execution.
+- Use CSS selectors and XPath locators.
+- Follow the Page Object Model design pattern.
+- Use a testing framework.
+- Implement BDD scenarios using Given, When and Then.
+- Use assertions to validate the expected results.
+- Generate an HTML test execution report.
+- Provide a clear project structure and documentation.
+
+### Additional features
+
+- Simple Factory design pattern.
+- Logging with Log4j2.
+- Thread-safe WebDriver management.
+- JavaDoc documentation.
+- Three additional smoke tests.
 
 ## Technologies
 
@@ -76,9 +97,11 @@ Run the tests:
 mvn clean test
 ```
 
-Both browsers run in parallel using the testng.xml configuration.
+Both browsers run in parallel using the `testng.xml` configuration.
 
-You can also run testng.xml from IntelliJ IDEA.
+There are five scenarios executed on each browser, resulting in ten test executions.
+
+You can also run `testng.xml` from IntelliJ IDEA.
 
 ## Allure report
 
@@ -90,6 +113,8 @@ mvn allure:serve
 
 The report will open in the browser.
 
+The browser used for each scenario is included as an attachment in the report.
+
 ## Logs
 
 Logs are displayed in the console and saved in:
@@ -97,6 +122,8 @@ Logs are displayed in the console and saved in:
 `target/logs/automation.log`
 
 ## Documentation and References
+
+The Java classes and methods are documented using JavaDoc.
 
 - Selenium: https://www.selenium.dev/documentation/
 - TestNG: https://testng.org/
