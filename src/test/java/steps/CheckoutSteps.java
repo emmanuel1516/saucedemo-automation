@@ -34,9 +34,11 @@ public class CheckoutSteps {
                 ? "chrome"
                 : browserParameter;
 
-        Allure.getLifecycle().updateTestCase(result -> {
-            result.setHistoryId(result.getHistoryId() + "-" + browser);
-            result.setName(result.getName() + " [" + browser + "]");
+        Allure.getLifecycle().getCurrentTestCase().ifPresent(uuid -> {
+            Allure.getLifecycle().updateTestCase(uuid, result -> {
+                result.setHistoryId(result.getHistoryId() + "-" + browser);
+                result.setName(result.getName() + " [" + browser + "]");
+            });
         });
 
         logger.info("Opening SauceDemo website");
