@@ -8,10 +8,24 @@ import io.cucumber.java.Scenario;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+/**
+ * Manages the setup and teardown of Cucumber scenarios.
+ * Handles browser initialization, execution logging,
+ * browser information attachments and resource cleanup.
+ */
 public class Hooks {
 
     private static final Logger logger = LogManager.getLogger(Hooks.class);
 
+    /**
+     * Initializes the WebDriver before each scenario.
+     * Retrieves the browser from the TestNG configuration,
+     * using Chrome as the default if no browser is specified.
+     *
+     * Attaches the browser name to the scenario for reporting purposes.
+     *
+     * @param scenario the Cucumber scenario about to be executed
+     */
     @Before
     public void setUp(Scenario scenario) {
         String browserParameter = Reporter.getCurrentTestResult()
@@ -33,6 +47,12 @@ public class Hooks {
         logger.info("WebDriver initialized successfully");
     }
 
+    /**
+     * Logs the scenario result and closes the WebDriver after execution.
+     * Browser cleanup is performed regardless of the scenario result.
+     *
+     * @param scenario the Cucumber scenario that has finished execution
+     */
     @After
     public void tearDown(Scenario scenario) {
         try {
