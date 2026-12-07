@@ -3,8 +3,9 @@ package pages;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-public class LoginPage extends pages.BasePage {
+public class LoginPage extends BasePage {
 
     @FindBy(css = "#user-name")
     private WebElement usernameInput;
@@ -24,7 +25,8 @@ public class LoginPage extends pages.BasePage {
     }
 
     public void login(String username, String password) {
-        usernameInput.sendKeys(username);
+        wait.until(ExpectedConditions.visibilityOf(usernameInput))
+                .sendKeys(username);
         passwordInput.sendKeys(password);
         loginButton.click();
     }

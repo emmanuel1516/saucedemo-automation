@@ -7,6 +7,12 @@ import org.testng.Assert;
 import pages.LoginPage;
 import pages.InventoryPage;
 import utils.DriverFactory;
+import pages.CartPage;
+import pages.CheckoutInformationPage;
+import pages.CheckoutOverviewPage;
+import pages.CheckoutCompletePage;
+
+import java.math.BigDecimal;
 
 public class CheckoutSteps {
 
@@ -58,6 +64,87 @@ public class CheckoutSteps {
         Assert.assertEquals(
                 inventoryPage.getCartProductCount(),
                 expectedCount
+        );
+    }
+
+    @When("the user opens the cart")
+    public void openCart() {
+        InventoryPage inventoryPage =
+                new InventoryPage(DriverFactory.getDriver());
+
+        inventoryPage.openCart();
+    }
+
+    @Then("the cart should contain {string}")
+    public void verifyProductInCart(String productName) {
+        CartPage cartPage =
+                new CartPage(DriverFactory.getDriver());
+
+        Assert.assertTrue(
+                cartPage.containsProduct(productName),
+                "Product not found: " + productName
+        );
+    }
+
+    @When("the user proceeds to checkout")
+    public void proceedToCheckout() {
+        CartPage cartPage =
+                new CartPage(DriverFactory.getDriver());
+
+        cartPage.checkout();
+    }
+
+    @When("the user enters {string}, {string} and {string}")
+    public void enterInformation(String firstName,
+                                 String lastName,
+                                 String postalCode) {
+        CheckoutInformationPage informationPage =
+                new CheckoutInformationPage(DriverFactory.getDriver());
+
+        informationPage.fillInformation(firstName, lastName, postalCode);
+        informationPage.continueCheckout();
+    }
+
+    @Then("the checkout prices should be correct")
+    public void verifyCheckoutPrices() {
+        CheckoutOverviewPage overviewPage =
+                new CheckoutOverviewPage(DriverFactory.getDriver());
+
+        BigDecimal expectedSubtotal = overviewPage.getProductsSum();
+        BigDecimal actualSubtotal = overviewPage.getSubtotal();
+
+        Assert.assertEquals(
+                actualSubtotal.compareTo(expectedSubtotal),
+                0,
+                "Incorrect subtotal"
+        );
+
+        BigDecimal expectedTotal =
+                expectedSubtotal.add(overviewPage.getTax());
+
+        Assert.assertEquals(
+                overviewPage.getTotal().compareTo(expectedTotal),
+                0,
+                "Incorrect total"
+        );
+    }
+
+    @When("the user finishes the checkout")
+    public void finishCheckout() {
+        CheckoutOverviewPage overviewPage =
+                new CheckoutOverviewPage(DriverFactory.getDriver());
+
+        overviewPage.finishCheckout();
+    }
+
+    @Then("the confirmation message should be {string}")
+    public void verifyConfirmation(String expectedMessage) {
+        CheckoutCompletePage completePage =
+                new CheckoutCompletePage(DriverFactory.getDriver());
+
+        Assert.assertEquals(
+                completePage.getConfirmationMessage(),
+                expectedMessage
         );
     }
 }
